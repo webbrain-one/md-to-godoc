@@ -57,6 +57,7 @@ type GodocRenderer struct {
 	imageInLink      bool
 	inLink           bool
 	newline          bool
+	firstWordWritten bool
 }
 
 // Render walks the specified (sub)tree and returns a godoc document.
@@ -98,6 +99,17 @@ func (g *GodocRenderer) RenderNode(w io.Writer, node *blackfriday.Node, entering
 			return blackfriday.GoToNext
 		}
 		lines := bytes.Split(node.Literal, nl)
+		if !g.firstWordWritten {
+			g.firstWordWritten = true
+			if len(lines[0]) > 0 {
+				spaceIdx := bytes.IndexByte(lines[0], ' ')
+				if spaceIdx == -1 {
+					lines[0] = bytes.ToLower(lines[0])
+				} else {
+					lines[0] = append(bytes.ToLower(lines[0][:spaceIdx]), lines[0][spaceIdx:]...)
+				}
+			}
+		}
 		for idx, line := range lines {
 			if debug {
 				fmt.Printf("Line %d, val |%v|\n", idx, string(line))

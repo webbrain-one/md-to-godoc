@@ -78,6 +78,6 @@ func TestMixedMessages(t *testing.T) {
 		Extensions: GodocExtensions,
 	})
 
-	expected := "// Package anything is the This thing happens\n// **after** a Code Block\n//\n//\npackage anything\n"
+	expected := "// Package anything is the this thing happens\n// **after** a Code Block\n//\n//\npackage anything\n"
 	assert.Equal(t, expected, string(output))
 }
